@@ -1,0 +1,752 @@
+{
+  "models": [
+    {
+      "id": "qwen3_tts_17b",
+      "name": "Qwen3-TTS 1.7B Base (voice cloning)",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Highest quality English voice cloning from a short reference recording (3+ seconds). Adding the reference transcript improves similarity.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 4.5,
+      "vram_gb": 5.0,
+      "ram_gb": 8,
+      "dependencies": "qwen-tts, PyTorch (CUDA), transformers 4.57.3",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "qwen-tts",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "qwen_worker.py",
+      "supports_cloning": true,
+      "needs_reference": true,
+      "default_voice": "",
+      "params": [],
+      "notes": "Uses standard attention (FlashAttention is not available on Windows). If VRAM is tight, lower the chunk size or enable CPU fallback.",
+      "voice_mode": "clone"
+    },
+    {
+      "id": "qwen3_tts_06b_base",
+      "name": "Qwen3-TTS 0.6B Base (voice cloning)",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Lighter voice cloning model. A good choice for 6 GB GPUs and for CPU use.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 2.5,
+      "vram_gb": 2.5,
+      "ram_gb": 5,
+      "dependencies": "qwen-tts, PyTorch (CUDA), transformers 4.57.3",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "qwen-tts",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "qwen_worker.py",
+      "supports_cloning": true,
+      "needs_reference": true,
+      "default_voice": "",
+      "params": [],
+      "notes": "Smaller and faster than the 1.7B model with slightly lower similarity.",
+      "voice_mode": "clone",
+      "supports_instruct": false,
+      "env": "qwen3_tts_17b"
+    },
+    {
+      "id": "qwen3_tts_17b_custom",
+      "name": "Qwen3-TTS 1.7B CustomVoice (premium voices + style)",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Nine ready-made premium voices. Type a style instruction such as 'calm, slow documentary narrator' to control the delivery. No reference recording needed.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 4.5,
+      "vram_gb": 5.0,
+      "ram_gb": 8,
+      "dependencies": "qwen-tts, PyTorch (CUDA), transformers 4.57.3",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "qwen-tts",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "qwen_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Ryan and Aiden are native English voices, the others also speak English.",
+      "voice_mode": "speakers",
+      "supports_instruct": true,
+      "env": "qwen3_tts_17b",
+      "speakers": [
+        [
+          "Ryan",
+          "Dynamic male voice with strong rhythmic drive (English)"
+        ],
+        [
+          "Aiden",
+          "Sunny American male voice with a clear midrange (English)"
+        ],
+        [
+          "Vivian",
+          "Bright, slightly edgy young female voice (Chinese)"
+        ],
+        [
+          "Serena",
+          "Warm, gentle young female voice (Chinese)"
+        ],
+        [
+          "Uncle_Fu",
+          "Seasoned male voice with a low, mellow timbre (Chinese)"
+        ],
+        [
+          "Dylan",
+          "Youthful Beijing male voice, clear and natural (Chinese)"
+        ],
+        [
+          "Eric",
+          "Lively Chengdu male voice with a slightly husky brightness (Chinese)"
+        ],
+        [
+          "Ono_Anna",
+          "Playful Japanese female voice, light and nimble (Japanese)"
+        ],
+        [
+          "Sohee",
+          "Warm Korean female voice with rich emotion (Korean)"
+        ]
+      ]
+    },
+    {
+      "id": "qwen3_tts_06b_custom",
+      "name": "Qwen3-TTS 0.6B CustomVoice (premium voices)",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Nine ready-made premium voices in a light model. No reference recording needed.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 2.5,
+      "vram_gb": 2.5,
+      "ram_gb": 5,
+      "dependencies": "qwen-tts, PyTorch (CUDA), transformers 4.57.3",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "qwen-tts",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "qwen_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "This smaller model does not support style instructions.",
+      "voice_mode": "speakers",
+      "supports_instruct": false,
+      "env": "qwen3_tts_17b",
+      "speakers": [
+        [
+          "Ryan",
+          "Dynamic male voice with strong rhythmic drive (English)"
+        ],
+        [
+          "Aiden",
+          "Sunny American male voice with a clear midrange (English)"
+        ],
+        [
+          "Vivian",
+          "Bright, slightly edgy young female voice (Chinese)"
+        ],
+        [
+          "Serena",
+          "Warm, gentle young female voice (Chinese)"
+        ],
+        [
+          "Uncle_Fu",
+          "Seasoned male voice with a low, mellow timbre (Chinese)"
+        ],
+        [
+          "Dylan",
+          "Youthful Beijing male voice, clear and natural (Chinese)"
+        ],
+        [
+          "Eric",
+          "Lively Chengdu male voice with a slightly husky brightness (Chinese)"
+        ],
+        [
+          "Ono_Anna",
+          "Playful Japanese female voice, light and nimble (Japanese)"
+        ],
+        [
+          "Sohee",
+          "Warm Korean female voice with rich emotion (Korean)"
+        ]
+      ]
+    },
+    {
+      "id": "qwen3_tts_17b_design",
+      "name": "Qwen3-TTS 1.7B VoiceDesign (create a voice from a prompt)",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Describe the voice you want in plain words and the model creates it. Save a good result to your Voice Library to reuse the same voice for long scripts with a cloning model.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 4.5,
+      "vram_gb": 5.0,
+      "ram_gb": 8,
+      "dependencies": "qwen-tts, PyTorch (CUDA), transformers 4.57.3",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "qwen-tts",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "qwen_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Each generation is created from your description, so for a consistent long voiceover save the voice and clone it with a Base model.",
+      "voice_mode": "design",
+      "supports_instruct": true,
+      "env": "qwen3_tts_17b"
+    },
+    {
+      "id": "chatterbox_mtl_v3",
+      "name": "Chatterbox Multilingual V3",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "ResembleAI/chatterbox",
+      "revision": "main",
+      "allow_patterns": [
+        "ve.pt",
+        "t3_mtl23ls_v3.safetensors",
+        "s3gen.pt",
+        "grapheme_mtl_merged_expanded_v1.json",
+        "conds.pt",
+        "Cangjie5_TC.json"
+      ],
+      "ignore_patterns": [],
+      "description": "Alternative English voice generation with emotion exaggeration control and optional voice cloning. Bangla is not among its 23 languages, so it is used for English here.",
+      "license": "MIT",
+      "approx_size_gb": 1.6,
+      "vram_gb": 4.0,
+      "ram_gb": 6,
+      "dependencies": "chatterbox-tts (GitHub main for V3), PyTorch 2.6.0 (CUDA)",
+      "python": "3.11",
+      "torch": true,
+      "packages": [
+        "setuptools<81",
+        "chatterbox-tts==0.1.7",
+        "soundfile",
+        "pyloudnorm",
+        "librosa"
+      ],
+      "no_deps_packages": [
+        "https://github.com/resemble-ai/chatterbox/archive/ab55923c27757c90cfcc407baa57dc25a7d25217.zip"
+      ],
+      "requirements_file": "",
+      "worker": "chatterbox_worker.py",
+      "supports_cloning": true,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [
+        {
+          "name": "exaggeration",
+          "label": "Exaggeration",
+          "min": 0.25,
+          "max": 2.0,
+          "step": 0.05,
+          "default": 0.5
+        },
+        {
+          "name": "cfg_weight",
+          "label": "CFG weight (pace)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05,
+          "default": 0.5
+        },
+        {
+          "name": "temperature",
+          "label": "Temperature",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        }
+      ],
+      "notes": "Every output carries Resemble AI's imperceptible PerTh watermark.",
+      "env": "chatterbox_mtl_v3"
+    },
+    {
+      "id": "chatterbox_turbo",
+      "name": "Chatterbox-Turbo",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "ResembleAI/chatterbox-turbo",
+      "revision": "main",
+      "allow_patterns": [
+        "*.safetensors",
+        "*.json",
+        "*.txt",
+        "*.pt",
+        "*.model"
+      ],
+      "ignore_patterns": [],
+      "description": "Fast, lightweight English voice with cloning (350M parameters). Understands paralinguistic tags such as [laugh] and [chuckle]. A good choice for long documentaries and for CPU use.",
+      "license": "MIT",
+      "approx_size_gb": 2.5,
+      "vram_gb": 3.0,
+      "ram_gb": 5,
+      "dependencies": "chatterbox-tts (shared with Chatterbox V3), PyTorch",
+      "python": "3.11",
+      "torch": true,
+      "packages": [
+        "setuptools<81",
+        "chatterbox-tts==0.1.7",
+        "soundfile",
+        "pyloudnorm",
+        "librosa"
+      ],
+      "no_deps_packages": [
+        "https://github.com/resemble-ai/chatterbox/archive/ab55923c27757c90cfcc407baa57dc25a7d25217.zip"
+      ],
+      "requirements_file": "",
+      "worker": "chatterbox_turbo_worker.py",
+      "supports_cloning": true,
+      "needs_reference": false,
+      "default_voice": "",
+      "env": "chatterbox_mtl_v3",
+      "params": [
+        {
+          "name": "temperature",
+          "label": "Temperature",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "name": "top_p",
+          "label": "Top-p",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01,
+          "default": 0.95
+        },
+        {
+          "name": "repetition_penalty",
+          "label": "Repetition penalty",
+          "min": 1.0,
+          "max": 2.0,
+          "step": 0.05,
+          "default": 1.2
+        }
+      ],
+      "notes": "Reference voices must be longer than 5 seconds. Exaggeration and CFG are not used by Turbo. Output carries the Resemble AI watermark."
+    },
+    {
+      "id": "kokoro_82m",
+      "name": "Kokoro 82M",
+      "kind": "tts",
+      "languages": [
+        "en"
+      ],
+      "repo": "hexgrad/Kokoro-82M",
+      "revision": "main",
+      "allow_patterns": [
+        "config.json",
+        "kokoro-v1_0.pth",
+        "voices/af_*.pt",
+        "voices/am_*.pt",
+        "voices/bf_*.pt",
+        "voices/bm_*.pt"
+      ],
+      "ignore_patterns": [],
+      "description": "Tiny and very fast English voices (American and British, male and female). Runs comfortably on a CPU. Pick a built-in voice, no reference audio needed.",
+      "license": "Apache-2.0",
+      "approx_size_gb": 0.4,
+      "vram_gb": 1.0,
+      "ram_gb": 2,
+      "dependencies": "kokoro, misaki (English G2P), PyTorch",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "kokoro>=0.9.4",
+        "soundfile",
+        "pip"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "kokoro_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "builtin_voices": "voices/*.pt",
+      "env": "kokoro_82m",
+      "params": [],
+      "notes": "No voice cloning and no Bangla. The first verification downloads a small English language helper (spaCy), so keep the internet connected."
+    },
+    {
+      "id": "banglabox_chatterbox",
+      "name": "BanglaBox Chatterbox Bangla",
+      "kind": "tts",
+      "languages": [
+        "bn"
+      ],
+      "repo": "Banglabox/chatterbox-bangla-tts",
+      "revision": "main",
+      "allow_patterns": [
+        "checkpoint/*",
+        "inference/*",
+        "pretrained_models/*",
+        "voices/*"
+      ],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Primary Bangladeshi Bangla voice cloning model (LoRA-adapted Chatterbox). Clones from a 3-10 second Bangla reference.",
+      "license": "MIT",
+      "approx_size_gb": 2.5,
+      "vram_gb": 4.0,
+      "ram_gb": 8,
+      "dependencies": "Repository's own inference/requirements.txt, PyTorch (CUDA)",
+      "python": "3.11",
+      "torch": true,
+      "packages": [
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "inference/requirements.txt",
+      "worker": "banglabox_worker.py",
+      "supports_cloning": true,
+      "needs_reference": false,
+      "default_voice": "voices/reference_merged.wav",
+      "params": [],
+      "notes": "Generation parameters are locked by the authors (temperature 0.7, repetition penalty 1.3, cfg 0.5, exaggeration 0.5). This is an anonymous research artifact, so the repository may change."
+    },
+    {
+      "id": "emtiazz_bangla_vits",
+      "name": "EMTIAZZ Bangla VITS",
+      "kind": "tts",
+      "languages": [
+        "bn"
+      ],
+      "repo": "EMTIAZZ/bangladeshi-bangla-tts-vits",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes"
+      ],
+      "description": "Backup Bangladeshi Bangla voice. Fast and light, a single fixed voice, no voice cloning.",
+      "license": "Check the model card before commercial use (not verified here)",
+      "approx_size_gb": 0.5,
+      "vram_gb": 1.0,
+      "ram_gb": 4,
+      "dependencies": "coqui-tts, PyTorch",
+      "python": "3.11",
+      "torch": true,
+      "packages": [
+        "coqui-tts",
+        "torch",
+        "torchaudio",
+        "soundfile"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "vits_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Experimental adapter. The first verification run prints the files found in the model folder to help finalize the loader."
+    },
+    {
+      "id": "whisper_tiny_en",
+      "name": "Whisper Tiny (English)",
+      "kind": "asr",
+      "languages": [
+        "en"
+      ],
+      "repo": "Systran/faster-whisper-tiny.en",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.md"
+      ],
+      "description": "Smallest and fastest English transcription. Very good on clean generated speech and ideal for CPU-only use.",
+      "license": "MIT",
+      "approx_size_gb": 0.08,
+      "vram_gb": 0.5,
+      "ram_gb": 1,
+      "dependencies": "faster-whisper (shared environment)",
+      "python": "3.12",
+      "torch": false,
+      "packages": [
+        "faster-whisper",
+        "soundfile",
+        "nvidia-cublas-cu12",
+        "nvidia-cudnn-cu12"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "faster_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "English only. Can be less accurate on names and rare words, script-aware subtitles fix that.",
+      "env": "whisper_large_v3",
+      "multilingual": false
+    },
+    {
+      "id": "whisper_base_en",
+      "name": "Whisper Base (English)",
+      "kind": "asr",
+      "languages": [
+        "en"
+      ],
+      "repo": "Systran/faster-whisper-base.en",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.md"
+      ],
+      "description": "A little more accurate than Tiny and still very fast on a CPU.",
+      "license": "MIT",
+      "approx_size_gb": 0.15,
+      "vram_gb": 0.7,
+      "ram_gb": 1,
+      "dependencies": "faster-whisper (shared environment)",
+      "python": "3.12",
+      "torch": false,
+      "packages": [
+        "faster-whisper",
+        "soundfile",
+        "nvidia-cublas-cu12",
+        "nvidia-cudnn-cu12"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "faster_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "English only.",
+      "env": "whisper_large_v3",
+      "multilingual": false
+    },
+    {
+      "id": "whisper_small",
+      "name": "Whisper Small (multilingual)",
+      "kind": "asr",
+      "languages": [
+        "en"
+      ],
+      "repo": "Systran/faster-whisper-small",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.md"
+      ],
+      "description": "Good balance of speed and accuracy. Works with many languages in Quick Transcribe.",
+      "license": "MIT",
+      "approx_size_gb": 0.5,
+      "vram_gb": 1.2,
+      "ram_gb": 2,
+      "dependencies": "faster-whisper (shared environment)",
+      "python": "3.12",
+      "torch": false,
+      "packages": [
+        "faster-whisper",
+        "soundfile",
+        "nvidia-cublas-cu12",
+        "nvidia-cudnn-cu12"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "faster_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "For Bangla subtitles in Studio, use the dedicated Bangla model.",
+      "env": "whisper_large_v3",
+      "multilingual": true
+    },
+    {
+      "id": "whisper_large_v3_turbo",
+      "name": "Whisper Large-v3-Turbo",
+      "kind": "asr",
+      "languages": [
+        "en"
+      ],
+      "repo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.md"
+      ],
+      "description": "Near large-v3 accuracy at a fraction of the cost. Best accuracy choice on a GPU.",
+      "license": "MIT",
+      "approx_size_gb": 1.6,
+      "vram_gb": 2.5,
+      "ram_gb": 4,
+      "dependencies": "faster-whisper (shared environment)",
+      "python": "3.12",
+      "torch": false,
+      "packages": [
+        "faster-whisper",
+        "soundfile",
+        "nvidia-cublas-cu12",
+        "nvidia-cudnn-cu12"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "faster_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Many languages in Quick Transcribe.",
+      "env": "whisper_large_v3",
+      "multilingual": true
+    },
+    {
+      "id": "whisper_large_v3",
+      "name": "Whisper Large-v3",
+      "kind": "asr",
+      "languages": [
+        "en"
+      ],
+      "repo": "Systran/faster-whisper-large-v3",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.mp4"
+      ],
+      "description": "English transcription and word-level timestamps for subtitles (CTranslate2 build, runs through faster-whisper).",
+      "license": "MIT",
+      "approx_size_gb": 3.1,
+      "vram_gb": 3.5,
+      "ram_gb": 6,
+      "dependencies": "faster-whisper, cuBLAS 12, cuDNN 9",
+      "python": "3.12",
+      "torch": false,
+      "packages": [
+        "faster-whisper",
+        "soundfile",
+        "nvidia-cublas-cu12",
+        "nvidia-cudnn-cu12"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "faster_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Falls back to CPU (int8) automatically if the GPU libraries cannot be loaded.",
+      "env": "whisper_large_v3",
+      "multilingual": true
+    },
+    {
+      "id": "whisper_large_v3_turbo_bn",
+      "name": "Whisper Large-v3-Turbo-BN",
+      "kind": "asr",
+      "languages": [
+        "bn"
+      ],
+      "repo": "mozilla-ai/whisper-large-v3-turbo-bn",
+      "revision": "main",
+      "allow_patterns": [],
+      "ignore_patterns": [
+        ".gitattributes",
+        "*.md",
+        "*.png",
+        "*.jpg"
+      ],
+      "description": "Bangladeshi Bangla transcription and segment timestamps for subtitles (Mozilla AI fine-tune of Whisper large-v3-turbo).",
+      "license": "Apache-2.0",
+      "approx_size_gb": 3.2,
+      "vram_gb": 2.5,
+      "ram_gb": 6,
+      "dependencies": "transformers, accelerate, PyTorch (CUDA)",
+      "python": "3.12",
+      "torch": true,
+      "packages": [
+        "transformers",
+        "accelerate",
+        "soundfile",
+        "numpy"
+      ],
+      "no_deps_packages": [],
+      "requirements_file": "",
+      "worker": "hf_whisper_worker.py",
+      "supports_cloning": false,
+      "needs_reference": false,
+      "default_voice": "",
+      "params": [],
+      "notes": "Timestamps are segment level. Check them in the subtitle editor."
+    }
+  ]
+}

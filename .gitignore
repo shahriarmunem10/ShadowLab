@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+config/settings.json
+data/
+logs/
+*.log
+.idea/
+.vscode/
+dist/
+build/
+*.zip

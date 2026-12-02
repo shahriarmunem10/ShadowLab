@@ -1,0 +1,97 @@
+name: Build Windows app
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-app.txt
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-app.txt pyinstaller
+
+      - name: Read the app version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = python -c "from app.branding import VERSION; print(VERSION)"
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "App version: $v"
+
+      - name: Check that the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart("v")
+          if ($tag -ne "${{ steps.ver.outputs.version }}") {
+            throw "Tag $tag does not match the app version ${{ steps.ver.outputs.version }}. Update VERSION in app/branding.py or use the right tag."
+          }
+
+      - name: Run quick checks
+        shell: pwsh
+        run: |
+          python -m compileall -q app engines model_manager pipeline subtitles textnorm audio voice_library system
+          python tests/test_text_and_srt.py
+          python tests/test_textnorm_align.py
+
+      - name: Build the app with PyInstaller
+        run: pyinstaller ShadowLab.spec --noconfirm
+
+      - name: Test the packaged app
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          LVS_NO_AUDIO: "1"
+        run: |
+          $p = Start-Process -FilePath "dist\ShadowLab\ShadowLab.exe" -ArgumentList "--selftest" -Wait -PassThru
+          $log = Join-Path $env:TEMP "shadowlab_selftest.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.ExitCode -ne 0) { throw "The packaged app failed its self test (exit code $($p.ExitCode))" }
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\ShadowLab.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+
+      - name: Create the portable ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\ShadowLab -DestinationPath "dist\ShadowLab-${{ steps.ver.outputs.version }}-portable-win64.zip"
+
+      - name: Save the build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShadowLab-windows
+          path: |
+            dist/ShadowLab-Setup-*.exe
+            dist/ShadowLab-*-portable-win64.zip
+
+      - name: Publish a release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ShadowLab ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/ShadowLab-Setup-*.exe
+            dist/ShadowLab-*-portable-win64.zip
